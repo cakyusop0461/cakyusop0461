@@ -3,11 +3,5 @@
     "api/index.py": {
       "includeFiles": "klasifikasi-kelulusan-mahasiswa/**"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }

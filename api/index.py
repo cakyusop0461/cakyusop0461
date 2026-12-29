@@ -263,6 +263,7 @@ def predict():
             if response.data:
                 data_tersimpan = response.data[0]
     except Exception:
+        app.logger.exception("Gagal menyimpan riwayat prediksi ke Supabase")
         peringatan = (
             "Hasil prediksi berhasil dihitung, tetapi riwayat gagal disimpan "
             "ke database Supabase."
@@ -324,6 +325,7 @@ def history():
             }
         )
     except Exception:
+        app.logger.exception("Gagal mengambil riwayat prediksi dari Supabase")
         return (
             jsonify(
                 {

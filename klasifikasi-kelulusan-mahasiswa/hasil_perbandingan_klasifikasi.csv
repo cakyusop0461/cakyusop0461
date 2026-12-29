@@ -1,0 +1,4 @@
+algoritma,parameter,akurasi_persen,f1_macro,recall_tidak_lulus_persen,waktu_detik
+KNN,k=19,93.69,0.8116,52.14,0.144
+Naive Bayes,var_smoothing=1e-09,89.97,0.8191,86.43,0.004
+Perceptron,"learning_rate=0.1, epochs=50",91.36,0.8109,68.57,0.131

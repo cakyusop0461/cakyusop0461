@@ -28,7 +28,7 @@ Aplikasi web untuk memprediksi status kelulusan mahasiswa (**Lulus** / **Tidak L
 │   ├── klasifikasi_kelulusan_mahasiswa.ipynb
 │   ├── model_klasifikasi_kelulusan.pkl
 │   └── README.md
-├── supabase/
+├── database/
 │   └── schema.sql                     # SQL tabel riwayat_prediksi + RLS
 ├── requirements.txt
 ├── vercel.json
@@ -55,7 +55,7 @@ Contoh uji: `[3, 80, 70, 65, 68, 72, 2, 6.5]` → hasil **`Lulus`**, peluang sek
 
 1. Buka [supabase.com](https://supabase.com), login, lalu buat **New Project**.
 2. Setelah project siap, buka menu **SQL Editor** → **New query**.
-3. Salin seluruh isi file `supabase/schema.sql`, tempel ke editor, lalu klik **Run**.
+3. Salin seluruh isi file `database/schema.sql`, tempel ke editor, lalu klik **Run**.
 4. Pastikan tabel `riwayat_prediksi` sudah muncul di menu **Table Editor** dengan status **RLS Enabled**.
 5. Buka **Project Settings** → **API Keys** (atau **Data API**), lalu salin dua nilai berikut:
    - `SUPABASE_URL` (contoh: `https://xxxxxxxxxxxx.supabase.co`)
@@ -127,7 +127,7 @@ Contoh uji: `[3, 80, 70, 65, 68, 72, 2, 6.5]` → hasil **`Lulus`**, peluang sek
 
 - **Prediksi tetap keluar, tetapi muncul peringatan riwayat gagal disimpan:**
   - Pastikan `SUPABASE_URL` dan `SUPABASE_SECRET_KEY` sudah benar di `.env` (lokal) atau di **Vercel → Project Settings → Environment Variables** (lalu lakukan **Redeploy**).
-  - Pastikan SQL `supabase/schema.sql` sudah dijalankan di Supabase.
+  - Pastikan SQL `database/schema.sql` sudah dijalankan di Supabase.
   - Pastikan yang dimasukkan adalah **Secret key** (`sb_secret_...`), bukan `anon`/`publishable` key.
 - **Error `No module named 'algoritma'`:**
   - Pastikan folder `klasifikasi-kelulusan-mahasiswa/algoritma/` ikut ter-push ke GitHub dan namanya tidak diubah.
